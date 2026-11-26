@@ -1,0 +1,220 @@
+# Social-Impact SQL Analytics Project — Question Bank
+**Domain:** Crime & Public Safety | **Dataset:** West Yorkshire Police crime & outcomes data (data.police.uk), July 2024–June 2026
+
+**End consumer:** A Basic Command Unit (BCU) commander at West Yorkshire Police, deciding how to allocate neighbourhood patrol resources across the force area and which crime types need a targeted operation this quarter.
+
+**Tables:**
+- `street_crimes` (600,525 rows, 12 cols): Crime ID, Month, Reported by, Falls within, Longitude, Latitude, Location, LSOA code, LSOA name, Crime type, Last outcome category, Context
+- `outcomes` (536,505 rows, 10 cols): Crime ID, Month, Reported by, Falls within, Longitude, Latitude, Location, LSOA code, LSOA name, Outcome type
+- Join key: `Crime ID`
+
+**Data notes carried into question design (Step C sanity-check):**
+- `Reported by` / `Falls within` are constant ("West Yorkshire Police") for every row — not used in any question, since they carry no analytical variation.
+- `Context` is empty for all 600,525 rows (documented behaviour of the source) — not used.
+- 56,438 rows (9.4%) are Anti-social behaviour incidents with a blank `Crime ID` and blank `Last outcome category` — these don't have formal case outcomes. Join/outcome questions account for this (LEFT JOIN or explicit filtering).
+- 4,773 rows (0.8%) have a blank LSOA (unresolved location) — geographic questions filter these out unless the question is specifically about missing-location records.
+- District-level questions use the five real West Yorkshire districts (Leeds, Bradford, Wakefield, Kirklees, Calderdale) — a small number of boundary-anonymised records fall into neighbouring counties and are excluded.
+
+---
+
+## Perspective 1 — Geographic Hotspot Analysis
+*Which LSOAs/neighbourhoods carry the highest concentration of crime, and of which type?*
+
+**Easy**
+1. List all distinct LSOA names where at least one crime was recorded, sorted alphabetically. *(Basic SELECT — DISTINCT, ORDER BY)*
+
+2. Show all crimes recorded in LSOA "Bradford 001A", with month and crime type. *(Basic WHERE)*
+
+3. Retrieve crime type, month, and location for all robberies in Leeds-area LSOAs. *(Basic WHERE — LIKE)*
+
+4. List the 20 most recent crime records with a known LSOA, showing crime type, month, LSOA name, and location. *(Basic WHERE — IS NOT NULL, ORDER BY, LIMIT)*
+
+5. Show all distinct crime types that have occurred in LSOA "Wakefield 015B". *(Basic WHERE + DISTINCT)*
+
+**Medium**
+6. For each LSOA, count total crimes and show only LSOAs with more than 500. *(GROUP BY, HAVING)*
+
+7. For each LSOA, count burglaries specifically, ordered highest to lowest. *(GROUP BY + WHERE filter)*
+
+8. Count the number of distinct crime types present in each LSOA, keeping only LSOAs with 10 or more distinct types. *(GROUP BY, COUNT DISTINCT, HAVING)*
+
+9. For each LSOA, calculate what percentage of its crimes are "Violence and sexual offences". *(GROUP BY + conditional aggregation)*
+
+10. For each LSOA, compare crime counts between the first 12 months and the second 12 months of the dataset to see which areas are trending up. *(GROUP BY + conditional aggregation)*
+
+**Difficult**
+11. Rank all LSOAs by total crime volume and return the top 10 with their rank. *(CTE + window function — RANK)*
+
+12. For each LSOA, show what share of that LSOA's total crime each crime type represents. *(Window function — PARTITION BY)*
+
+13. Create a view summarising total crimes and total burglaries per LSOA, then use it to find LSOAs where burglary makes up more than 10% of all crime. *(VIEW)*
+
+14. Find the single most common crime type in each LSOA. *(CTE + window function — ROW_NUMBER, top-N-per-group)*
+
+15. Identify LSOAs where crime in the most recent 6 months is at least 20% higher than in the prior 6 months. *(CTE, windowed comparison)*
+
+---
+
+## Perspective 2 — Temporal & Seasonal Trends
+*How does crime volume move month to month, quarter to quarter, and year over year?*
+
+**Easy**
+16. List all distinct months present in the dataset, in chronological order. *(DISTINCT, ORDER BY)*
+
+17. Show all crimes recorded during December 2024, with crime type and LSOA name. *(Basic WHERE)*
+
+18. Retrieve all vehicle crime records reported between January and March 2026. *(Basic WHERE — date range)*
+
+19. List the 10 most recent robbery records, newest first. *(Basic WHERE, ORDER BY, LIMIT)*
+
+20. Show all distinct crime types that occurred during July 2024, the first month of data. *(Basic WHERE + DISTINCT)*
+
+**Medium**
+21. For each month, count total crimes across the force, in chronological order. *(GROUP BY, COUNT)*
+
+22. For each month, count Burglary vs Vehicle crime side by side. *(GROUP BY + conditional aggregation)*
+
+23. For each crime type, show total count and number of distinct months it appeared in. *(GROUP BY, COUNT DISTINCT)*
+
+24. Identify which single month had the highest total crime count, and which had the lowest. *(GROUP BY, ORDER BY / MIN-MAX)*
+
+25. Group months into quarters and show total crime per quarter. *(GROUP BY with CASE WHEN bucketing)*
+
+**Difficult**
+26. Calculate the month-over-month change in total crime count. *(CTE + window function — LAG)*
+
+27. Compare each month's crime count to the same month one year earlier. *(CTE + window function — LAG with a 12-row offset)*
+
+28. Calculate a 3-month moving average of total crime count. *(Window function — moving average)*
+
+29. Create a view of monthly crime totals, then find the 3 highest months using it. *(VIEW + CTE)*
+
+30. Compute a running (cumulative) total of crimes across the full two years. *(Window function — running total)*
+
+---
+
+## Perspective 3 — Crime Type Mix & Severity
+*Which categories dominate the caseload, and how is that mix shifting?*
+
+**Easy**
+31. List all distinct crime types recorded in the dataset. *(DISTINCT)*
+
+32. Show all "Possession of weapons" records, with month and LSOA name. *(Basic WHERE)*
+
+33. Retrieve all records where crime type is "Robbery" or "Burglary". *(Basic WHERE — IN)*
+
+34. List the first 15 "Drugs" records, ordered by month. *(Basic WHERE, ORDER BY, LIMIT)*
+
+35. Show all distinct LSOA names where "Theft from the person" has occurred. *(Basic WHERE + DISTINCT)*
+
+**Medium**
+36. Count total crimes for each crime type, most to least common. *(GROUP BY, COUNT, ORDER BY)*
+
+37. Calculate what percentage of all crimes each crime type represents. *(GROUP BY + aggregate arithmetic)*
+
+38. For each crime type, count how many distinct LSOAs it has occurred in. *(GROUP BY, COUNT DISTINCT)*
+
+39. Show crime types with fewer than 10,000 total records over the two years. *(GROUP BY, HAVING)*
+
+40. Compare monthly counts of "Violence and sexual offences" vs "Anti-social behaviour". *(GROUP BY + conditional aggregation)*
+
+**Difficult**
+41. Rank the 14 crime types by total volume, showing each one's rank. *(Window function — RANK)*
+
+42. Calculate each crime type's cumulative share of total crime and flag which types make up the top 80%. *(CTE + running-total window function)*
+
+43. Create a view of crime counts by type and month, then find the month each crime type peaked. *(VIEW + window function, top-per-group)*
+
+44. Calculate the month-over-month percentage change in "Vehicle crime" specifically. *(CTE + window function — LAG)*
+
+45. Identify crime types whose year-over-year total increased by more than 15%. *(CTE, windowed comparison)*
+
+---
+
+## Perspective 4 — Case Outcome & Resolution Effectiveness
+*How do case outcomes vary by crime type and area?*
+
+**Easy**
+46. List all distinct outcome types recorded in the outcomes table. *(DISTINCT)*
+
+47. Show all crimes with a "Last outcome category" of "Under investigation", including crime type and LSOA name. *(Basic WHERE)*
+
+48. Retrieve all outcome records where the outcome type is "Suspect charged". *(Basic WHERE)*
+
+49. List the first 15 crime records with a blank "Last outcome category" (Anti-social behaviour with no formal outcome), showing crime type and month. *(Basic WHERE — IS NULL, LIMIT)*
+
+50. Show all distinct "Last outcome category" values that appear for Robbery specifically. *(Basic WHERE + DISTINCT)*
+
+**Medium**
+51. For each "Last outcome category", count how many crimes fall into it, most to least common. *(GROUP BY, COUNT)*
+
+52. Join crimes and outcomes on Crime ID; for Burglary specifically, count outcomes grouped by outcome type. *(JOIN + GROUP BY)*
+
+53. For each crime type, calculate the count and percentage with "Last outcome category" = "Unable to prosecute suspect". *(GROUP BY + conditional aggregation)*
+
+54. Join crimes and outcomes; for Vehicle crime, show how many resulted in "Suspect charged" vs other outcomes. *(JOIN + GROUP BY + WHERE)*
+
+55. For each LSOA, count crimes with "Investigation complete; no suspect identified", restricted to LSOAs with more than 50 such cases. *(GROUP BY + HAVING)*
+
+**Difficult**
+56. Using a business definition of "resolved" vs "unresolved" outcomes of your own choosing, calculate a resolution rate per crime type and rank crime types by it. *(CTE + JOIN + window function)*
+
+57. Create a view joining crimes and outcomes to summarise outcomes per LSOA, then find the 10 LSOAs with the lowest share of "Unable to prosecute suspect". *(VIEW)*
+
+58. For each crime type, find the single most common outcome. *(Window function — ROW_NUMBER, top-per-group)*
+
+59. Calculate the month-over-month trend in "Suspect charged" outcomes across the two years. *(CTE + JOIN + LAG)*
+
+60. Identify crime types whose resolution rate (using your own reasonable definition) falls below the force-wide average. *(Subquery vs. an aggregate benchmark)*
+
+---
+
+## Perspective 5 — Comparative Benchmarking
+*How do areas, crime types, or time periods compare against each other or the force average?*
+
+**Easy**
+61. List all crimes recorded in Leeds-area LSOAs during June 2026. *(Basic WHERE — LIKE + date filter)*
+
+62. Show all crimes recorded in "Bradford 001A" or "Wakefield 015B", with crime type and month. *(Basic WHERE — IN)*
+
+63. Retrieve all Burglary crimes reported during the first year of data (Jul 2024–Jun 2025). *(Basic WHERE — date range)*
+
+64. List the 10 most recent Criminal damage and arson records in Kirklees-area LSOAs. *(Basic WHERE, ORDER BY, LIMIT)*
+
+65. Show all distinct LSOA names within Calderdale. *(Basic WHERE + DISTINCT)*
+
+**Medium**
+66. Compare total crime counts between the first 12 months and the second 12 months of the dataset. *(GROUP BY + conditional aggregation)*
+
+67. For each of the five West Yorkshire districts, count total crimes. *(GROUP BY with derived district grouping)*
+
+68. Compare average monthly crime counts between Leeds and Wakefield. *(GROUP BY + AVG)*
+
+69. For each district, compare "Violence and sexual offences" against total crime to see relative severity mix. *(GROUP BY + conditional aggregation)*
+
+70. Show the top 5 LSOAs by crime count in Bradford, alongside the top 5 in Leeds. *(GROUP BY + UNION or two ranked subqueries)*
+
+**Difficult**
+71. Rank the five districts by total crime count, and separately by year-over-year growth rate, to see whether the highest-crime district is also the fastest-growing. *(CTE + window function)*
+
+72. Create a view mapping each crime to its district and aggregating monthly totals, then compute each district's 3-month moving average from it. *(VIEW + window function)*
+
+73. Using a 12-month offset comparison, compute year-over-year percentage change for each district and identify which improved the most. *(CTE + window function — LAG, PARTITION BY district)*
+
+74. For each district, compute crime count and resolution rate side by side (via the outcomes join), and rank districts by resolution rate. *(CTE + JOIN + window function)*
+
+75. Identify which district's crime count exceeds the force-wide average district crime count by the largest margin. *(Subquery vs. an aggregate benchmark)*
+
+---
+
+## Step D — Concept coverage check
+
+| Concept | Appears in |
+|---|---|
+| Basic SELECT | All 25 Easy questions |
+| Basic WHERE | All 25 Easy questions |
+| GROUP BY / aggregation | All 25 Medium questions |
+| Joins | Q52, 54, 56, 57, 59, 74 (and implicitly wherever outcomes are combined with crimes) |
+| CTEs | Nearly all 25 Difficult questions |
+| Views | Q13, 29, 43, 57, 72 |
+| Window functions (RANK, ROW_NUMBER, running totals, moving averages, LAG/LEAD) | Nearly all 25 Difficult questions, all five techniques represented |
