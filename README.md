@@ -52,5 +52,5 @@ London-based data analyst in training (PG Data Analytics with Gen AI, SkillVerse
 Every folder has its own README with the business question, the data source, the cleaning steps, the method, the key findings and the files. Very large raw datasets are not stored here; each README links to the original source.
 
 ## Contact
-- LinkedIn: *(add link)*
+- LinkedIn: [linkedin.com/in/kaushal-raval-aa7b75271](https://www.linkedin.com/in/kaushal-raval-aa7b75271)
 - Email: kaushalraval23@icloud.com
