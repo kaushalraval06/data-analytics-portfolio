@@ -2,7 +2,7 @@
 
 London-based data analyst in training (PG Data Analytics with Gen AI, SkillVersed, batch PGDA0326). I come from retail — Store Supervisor at a footwear retailer — so I like questions about sales, stock, customers and operations, and answers a manager can act on.
 
-**Skills:** Excel (Power Query, PivotTables, dashboards) · SQL (MySQL: joins, CTEs, window functions) · Python (pandas, numpy, matplotlib, seaborn) · Power BI · Machine Learning · Gen AI
+**Skills:** Excel (Power Query, PivotTables, dashboards) · SQL (MySQL: joins, CTEs, window functions) · Python (pandas, numpy, matplotlib, seaborn) · Power BI · Machine Learning (scikit-learn) · Gen AI
 
 ---
 
@@ -20,6 +20,8 @@ London-based data analyst in training (PG Data Analytics with Gen AI, SkillVerse
 | # | Project | What it shows | Highlight |
 |---|---|---|---|
 | 1 | [West Yorkshire Crime & Outcomes](02-SQL/01-West-Yorkshire-Crime-Analysis) | 600k+ crimes joined to outcomes, 52 documented queries across 5 perspectives | 56,000+ anti-social behaviour records never get a tracked outcome |
+| 2 | [Supply Chain Logistics](02-SQL/02-Supply-Chain-Logistics) | Data quality checks, 6-table model with primary and foreign keys, CTEs, window functions | One plant handles 93% of orders at 8.4x its daily capacity while 12 plants sit idle |
+| 3 | [Superstore Sales & Profit](02-SQL/03-Superstore-Sales-Profit) | Cleaning in SQL (dates, postcodes, duplicates, hidden characters), LAG growth, RFM with NTILE | Discounts above 20% turn profit into loss; above 40%, every sale loses money |
 
 ### Python
 | # | Project | What it shows |
@@ -31,7 +33,17 @@ London-based data analyst in training (PG Data Analytics with Gen AI, SkillVerse
 |---|---|---|---|
 | 1 | [NHS Hospital Waiting Times](04-Data-Analysis-Python/01-NHS-RTT-Waiting-Times) | 2.19M rows cleaned in pandas, 8 quality checks, 6 charts | 95,824 patients waiting over a year in March 2026 |
 
-*More projects (Power BI, Machine Learning, Tableau and a capstone) are being added.*
+### Machine Learning
+| # | Project | What it shows | Highlight |
+|---|---|---|---|
+| 1 | [Online Shopper Purchase Prediction](05-Machine-Learning/01-Online-Shoppers-Purchase-Prediction) | Baseline vs logistic regression, decision tree and random forest; K-Means segmentation | Random forest: 90.2% accuracy, 0.756 precision vs an 84.4% baseline |
+
+### Power BI
+| # | Project | What it shows | Highlight |
+|---|---|---|---|
+| 1 | [HR Attrition Dashboard](06-Power-BI/01-HR-Attrition-Dashboard) | Power Query cleaning, DAX measures, KPI cards, slicers | Staff working overtime leave at 3x the rate (30.5% vs 10.4%) |
+
+*More projects are being added.*
 
 ---
 
@@ -40,4 +52,4 @@ Every folder has its own README with the business question, the data source, the
 
 ## Contact
 - LinkedIn: *(add link)*
-- Email: *(add email)*
+- Email: kaushalraval23@icloud.com
