@@ -15,6 +15,7 @@ London-based data analyst in training (PG Data Analytics with Gen AI, SkillVerse
 | 2 | [Supply Chain Analysis](01-Excel/02-Supply-Chain-Analysis) | Calculated KPIs, risk flags, pivot dashboard | High-risk (low-stock) products drive 73% of revenue |
 | 3 | [Global E-commerce Sales](01-Excel/03-Global-Ecommerce-Sales) | Trend, category, region and payment analysis | Furniture = 53% of sales |
 | 4 | [Global Electronics Retailer — Data Model](01-Excel/04-Global-Electronics-Data-Model) | 5-table Power Query model, KPI cards, slicers, combo charts | France stores earn $0.18M each vs $1.2M in the US and Canada |
+| 5 | [Pizza Place Sales](01-Excel/05-Pizza-Place-Sales) | 4-table Power Query merge, 6 pivots, GETPIVOTDATA KPIs, connected slicers | The lunch and early-evening rushes sell over half of all pizzas |
 
 ### SQL
 | # | Project | What it shows | Highlight |
