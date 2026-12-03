@@ -44,7 +44,7 @@ London-based data analyst in training (PG Data Analytics with Gen AI, SkillVerse
 |---|---|---|---|
 | 1 | [HR Attrition Dashboard](06-Power-BI/01-HR-Attrition-Dashboard) | Power Query cleaning, DAX measures, KPI cards, slicers | Staff working overtime leave at 3x the rate (30.5% vs 10.4%) |
 
-*More projects are being added.*
+*Last updated December 2026. More projects are being added.*
 
 ---
 
